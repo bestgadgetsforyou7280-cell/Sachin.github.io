@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachin Kumar - Software Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styling */
+        :root {
+            --primary-color: #007bff; /* Bright Blue */
+            --secondary-color: #212529; /* Dark Grey/Black */
+            --accent-color: #28a745; /* Green for highlights */
+            --background-light: #f8f9fa; /* Lightest Grey */
+            --background-dark: #343a40; /* Darker Grey */
+            --card-background: #ffffff;
+            --text-color: #343a40;
+            --light-text-color: #6c757d;
+            --border-color: #e9ecef;
+            --code-color: #e83e8c; /* Pink for code snippets/highlights */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #0d1a2b 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M100 0L0 100H100V0z" fill="rgba(255,255,255,0.05)"/></svg>') repeat;
+            opacity: 0.5;
+            transform: rotate(15deg) scale(1.5);
+            transform-origin: top left;
+            animation: bg-animate 20s infinite linear;
+        }
+
+        @keyframes bg-animate {
+            from { transform: rotate(15deg) scale(1.5) translateX(0); }
+            to { transform: rotate(15deg) scale(1.5) translateX(-100px); }
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--primary-color);
+            margin-bottom: 25px;
+            box-shadow: 0 0 0 10px rgba(0, 123, 255, 0.2);
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.8em;
+            letter-spacing: 1px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        nav ul {
+            padding: 0;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 18px 25px;
+            display: block;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.95em;
+            letter-spacing: 0.8px;
+        }
+
+        nav a:hover, nav a:focus {
+            background-color: #0056b3; /* Darker primary color on hover */
+            transform: translateY(-2px);
+        }
+
+        /* Main Content - Cards */
+        main .container {
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .card {
+            background: var(--card-background);
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-left: 6px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            font-family: 'Poppins', sans-serif;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-top: 0;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            font-size: 2.6em;
+            font-weight: 700;
+        }
+
+        .card h2 .fas, .card h2 .far {
+            color: var(--primary-color);
+            font-size: 0.9em;
+            margin-right: 18px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 123, 255, 0.1);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8em;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+
+        .card ul li {
+            margin-bottom: 12px;
+            padding-left: 35px;
+            position: relative;
+            color: var(--text-color);
+            font-size: 1.05em;
+        }
+
+        .card ul li::before {
+            content: '\f058'; /* FontAwesome check-circle */
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            color: var(--accent-color);
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 0.8em;
+        }
+
+        /* Specific card details */
+        .job-item, .edu-item, .cert-item {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed var(--border-color);
+            position: relative;
+        }
+
+        .job-item::before, .edu-item::before, .cert-item::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .job-item:last-child, .edu-item:last-child, .cert-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .job-item h3, .edu-item h3, .cert-item h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+            font-size: 1.6em;
+            font-weight: 600;
+        }
+
+        .company, .institution, .issuer {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            display: block;
+            font-size: 1.1em;
+        }
+
+        .duration, .date {
+            font-style: italic;
+            color: var(--light-text-color);
+            margin-bottom: 15px;
+            display: block;
+            font-size: 0.95em;
+        }
+
+        /* Contact Section Specifics */
+        #contact-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #contact-info ul li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-left: 0;
+            font-size: 1.1em;
+        }
+
+        #contact-info ul li::before {
+            content: none; /* Remove default bullet */
+        }
+
+        #contact-info ul li .contact-icon {
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        #contact-info ul li .contact-icon .fas {
+            color: white;
+            font-size: 16px;
+        }
+
+        #contact-info ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        #contact-info ul li a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--background-dark);
+            color: #f8f9fa;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            font-size: 0.95em;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            header h1 {
+                font-size: 3em;
+            }
+            header p {
+                font-size: 1.1em;
+            }
+            nav a {
+                padding: 15px 15px;
+                font-size: 0.85em;
+            }
+            .card {
+                padding: 30px;
+            }
+            .card h2 {
+                font-size: 2.2em;
+            }
+            .card h3 {
+                font-size: 1.5em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+            nav ul li {
+                width: 48%; /* Two items per row */
+            }
+            nav a {
+                padding: 12px 10px;
+                font-size: 0.8em;
+            }
+            header {
+                padding: 40px 0;
+            }
+            .profile-pic {
+                width: 140px;
+                height: 140px;
+                border-width: 4px;
+                margin-bottom: 20px;
+            }
+            header h1 {
+                font-size: 2.5em;
+            }
+            header p {
+                font-size: 1em;
+            }
+            .card {
+                padding: 25px;
+                margin-bottom: 30px;
+                border-left-width: 4px;
+            }
+            .card h2 {
+                font-size: 2em;
+                margin-bottom: 25px;
+            }
+            .card h2 .fas, .card h2 .far {
+                width: 35px;
+                height: 35px;
+                font-size: 0.8em;
+                margin-right: 12px;
+            }
+            .card h3 {
+                font-size: 1.4em;
+                margin-top: 25px;
+                margin-bottom: 15px;
+            }
+            .card ul li {
+                font-size: 1em;
+                padding-left: 30px;
+            }
+            #contact-info ul li {
+                font-size: 1em;
+            }
+            #contact-info ul li .contact-icon {
+                width: 28px;
+                height: 28px;
+                margin-right: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul li {
+                width: 100%; /* Stack navigation items */
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            nav ul li:last-child {
+                border-bottom: none;
+            }
+            .profile-pic {
+                width: 100px;
+                height: 100px;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+            header p {
+                font-size: 0.9em;
+            }
+            .card h2 {
+                font-size: 1.6em;
+            }
+            .card h3 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <!-- Using a placeholder image for now, replace 'profile.jpg' with an actual path if available -->
+            <img src="sachin.jpg" alt="Sachin Kumar's Profile Picture" class="profile-pic">
+            <h1>Sachin Kumar</h1>
+            <p>B.Voc Software Development Student | Enthusiastic about AI Tools & Software Development</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#about"><i class="fas fa-user-tie"></i> About</a></li>
+                <li><a href="#skills"><i class="fas fa-laptop-code"></i> Skills</a></li>
+                <li><a href="#experience"><i class="fas fa-briefcase"></i> Experience</a></li>
+                <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                <li><a href="#certificates"><i class="fas fa-award"></i> Certificates</a></li>
+                <li><a href="#interests"><i class="fas fa-lightbulb"></i> Interests</a></li>
+                <li><a href="#contact-info"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="about" class="card">
+            <h2><i class="fas fa-user-tie"></i> About Me</h2>
+            <p>I am a B.Voc Software Development student currently in my 3rd semester with <strong>6 months of experience</strong> in web development. I'm passionate about building scalable applications and actively exploring the integration of AI tools and Artificial Intelligence to deliver smart and practical solutions. My goal is to leverage cutting-edge AI technologies alongside robust software development practices to create innovative and efficient solutions.</p>
+            <p><strong>Years of Web Development Experience:</strong> 6 months</p>
+            <p><strong>Current Focus:</strong> AI integration in software development</p>
+            <p><strong>Career Goal:</strong> To become a proficient software developer specializing in AI-driven solutions</p>
+        </section>
+
+        <section id="skills" class="card">
+            <h2><i class="fas fa-laptop-code"></i> Skills</h2>
+            <h3>Technical Proficiencies</h3>
+            <ul>
+                <li><strong>Programming Languages:</strong> C++, SQL</li>
+                <li><strong>Web Technologies:</strong> HTML, CSS</li>
+                <li><strong>Emerging Tech:</strong> AI Tools Integration, Foundations of Artificial Intelligence</li>
+                <li><strong>Development Concepts:</strong> Software Development Life Cycle (SDLC), Web Application Development</li>
+                <li><strong>Database Management:</strong> SQL</li>
+            </ul>
+            <h3>Professional Attributes</h3>
+            <ul>
+                <li>Effective Communication & Presentation Skills</li>
+                <li>Collaborative Team Player</li>
+                <li>Analytical Problem-Solving</li>
+                <li>Emergent Leadership Qualities</li>
+                <li>High Adaptability to New Technologies</li>
+                <li>Critical Thinking & Innovative Mindset</li>
+            </ul>
+        </section>
+
+        <section id="experience" class="card">
+            <h2><i class="fas fa-briefcase"></i> Experience</h2>
+            <div class="job-item">
+                <h3>AI Tools & Product Research Specialist Intern</h3>
+                <p class="company">Sindoor High Level, Indira Gandhi National Tribal University (IGNTU)</p>
+                <p class="duration">June 5, 2025 - July 15, 2025</p>
+                <ul>
+                    <li>Engaged in a comprehensive internship focused on identifying and researching cutting-edge AI tools.</li>
+                    <li>Contributed to practical software development projects, applying theoretical knowledge to real-world scenarios.</li>
+                    <li>Successfully integrated AI concepts into initial development phases to enhance product functionalities.</li>
+                    <li>Collaborated effectively within a team environment, participating in ideation and problem-solving sessions.</li>
+                    <li>Developed a foundational understanding of AI's practical applications in modern software solutions.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education" class="card">
+            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+            <div class="edu-item">
+                <h3>Bachelor of Vocation (B.Voc) in Software Development</h3>
+                <p class="institution">Indira Gandhi National Tribal University (IGNTU), Amarkantak</p>
+                <p class="duration">2024 - 2027 (Expected)</p>
+                <p>Currently in 3rd Semester, building a strong foundation in software engineering principles and modern development methodologies.</p>
+            </div>
+            <div class="edu-item">
+                <h3>Higher Secondary Education (12th Grade)</h3>
+                <p class="institution">Madhya Pradesh Board of Secondary Education, Bhopal</p>
+                <p class="duration">Completed</p>
+                <p>Focused on Science stream, developing strong analytical and logical reasoning skills.</p>
+            </div>
+        </section>
+
+        <section id="certificates" class="card">
+            <h2><i class="fas fa-award"></i> Certificates & Achievements</h2>
+            <div class="cert-item">
+                <h3>Internship Completion Certificate</h3>
+                <p class="issuer">Sindoor High Level, Indira Gandhi National Tribal University (IGNTU)</p>
+                <p class="date">Issued: July 2025</p>
+                <p>Successfully completed a rigorous internship as an AI Tools & Product Research Specialist, demonstrating proficiency in:</p>
+                <ul>
+                    <li>Practical AI Tools Implementation and Integration</li>
+                    <li>Thorough Product Research and Market Analysis</li>
+                    <li>Adherence to Software Development Best Practices</li>
+                    <li>Application of Development Concepts in a Project-Based Setting</li>
+                </ul>
+            </div>
+            <!-- Add more certificates here as you acquire them -->
+            <!--
+            <div class="cert-item">
+                <h3>Certificate Title</h3>
+                <p class="issuer">Issuing Organization</p>
+                <p class="date">Issued: Month Year</p>
+                <p>Description of achievement or skills gained.</p>
+            </div>
+            -->
+        </section>
+
+        <section id="interests" class="card">
+            <h2><i class="fas fa-lightbulb"></i> Professional Interests</h2>
+            <ul>
+                <li>Artificial Intelligence & Machine Learning Architectures</li>
+                <li>Advanced Web Application Development (Frontend & Backend)</li>
+                <li>Designing & Implementing AI-Powered Software Solutions</li>
+                <li>Developing Scalable System Architectures</li>
+                <li>Research into Emerging Technology Trends & Innovation</li>
+                <li>Data Science & Analytics</li>
+            </ul>
+        </section>
+
+        <section id="contact-info" class="card">
+            <h2><i class="fas fa-envelope"></i> Contact Information</h2>
+            <ul>
+                <li>
+                    <span class="contact-icon"><i class="fas fa-at"></i></span>
+                    Email: <a href="mailto:mrsachin131156@gmail.com">mrsachin131156@gmail.com</a>
+                </li>
+                <li>
+                    <span class="contact-icon"><i class="fas fa-phone-alt"></i></span>
+                    Mobile: <a href="tel:+918678018600">+91 8678018600</a>
+                </li>
+               
+                <li>
+                    <span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+                    Location: Kasmar, Pincode: 827302, Bokaro, Jharkhand, India
+                </li>
+                <!-- Add GitHub if you have one -->
+                <!--
+                <li>
+                    <span class="contact-icon"><i class="fab fa-github"></i></span>
+                    GitHub: <a href="YOUR_GITHUB_PROFILE_URL" target="_blank">github.com/yourusername</a>
+                </li>
+                -->
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sachin Kumar. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i></p>
+        </div>
+    </footer>
+</body>
+</html>
